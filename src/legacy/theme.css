@@ -50,3 +50,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .relctl .rl.b { border-color: var(--stratakit-color-border-accent-base); }
 .logo strong { font-weight: 700; letter-spacing: -.01em; }
 .avatar-host { display: inline-flex; flex: none; }
+
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+html, body { margin: 0; padding: 0; }
+
+.app > div > .main { grid-row: 2; }

@@ -4,6 +4,9 @@ import mainHtml from "./legacy/main.html?raw";
 import extraHtml from "./legacy/extra.html?raw";
 import { startWireframe } from "./legacy/engine.js";
 
+// Strip the BOM/whitespace so stray text nodes do not become implicit grid items in .app.
+const clean = (s: string) => s.replace(/^\uFEFF/, "").trim();
+
 function TopBar() {
   return (
     <header className="top">
@@ -46,9 +49,10 @@ export default function App() {
     <>
       <div className="app">
         <TopBar />
-        <div dangerouslySetInnerHTML={{ __html: mainHtml }} style={{ display: "contents" }} />
+        <div dangerouslySetInnerHTML={{ __html: clean(mainHtml) }} style={{ display: "contents" }} />
       </div>
-      <div dangerouslySetInnerHTML={{ __html: extraHtml }} style={{ display: "contents" }} />
+      <div dangerouslySetInnerHTML={{ __html: clean(extraHtml) }} style={{ display: "contents" }} />
     </>
   );
 }
+
