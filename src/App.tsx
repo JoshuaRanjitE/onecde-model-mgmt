@@ -20,6 +20,7 @@ function TopBar() {
         <div><span className="ph" /><span className="ph w60" style={{ height: 7 }} /></div>
       </div>
       <div className="sp" />
+      <a href={`${import.meta.env.BASE_URL}project-data/`} style={{ fontSize: 12, color: "var(--stratakit-color-text-accent-base)", whiteSpace: "nowrap" }}>Project data (MicroStation) →</a>
       <label className="relctl" title="Small tags on the features show which release they belong to">
         <Checkbox id="relOn" />
         <span>Release markers</span>
