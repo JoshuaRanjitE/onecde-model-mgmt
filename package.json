@@ -1,0 +1,26 @@
+{
+  "name": "onecde-model-mgmt",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@stratakit/bricks": "^0.6.2",
+    "@stratakit/foundations": "^1.2.1",
+    "@stratakit/icons": "^1.1.0",
+    "@stratakit/structures": "^0.6.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

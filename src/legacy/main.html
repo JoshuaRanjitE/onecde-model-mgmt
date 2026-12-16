@@ -1,0 +1,224 @@
+﻿  <div class="main">
+    <section class="wfpage" id="wfpage" hidden aria-label="Workflow builder">
+      <div class="wf-banner" id="wfBanner" role="status"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span>Early access preview &mdash; explore the designer and try building workflows, but saved data may not persist. Your feedback will shape what we improve before general availability.</span><button class="tb" id="wfBannerX" aria-label="Dismiss" style="border:0;margin-left:auto">&times;</button></div>
+      <div class="wf-head">
+        <label class="wf-f"><b>Model Builder name <i class="req">*</i></b><span class="wf-nm"><input type="text" id="wfName" placeholder="Enter a Model Builder name"><span class="wf-draft">DRAFT</span></span></label>
+        <span class="wf-acts"><button class="btn wf-close" id="wfClose">Close</button><span class="wf-save"><button class="btn" id="wfSave" disabled>Save workflow</button><button class="btn" id="wfSaveMore" disabled aria-label="More save options">&#9662;</button></span></span>
+      </div>
+      <div class="wf-head2">
+        <label class="wf-f"><b>Model Builder short code <i class="req">*</i></b><input type="text" id="wfCode" placeholder="Enter a short code for the Model Builder"></label>
+        <label class="wf-f" style="flex:1"><b>Description</b><textarea id="wfDesc" rows="1"></textarea></label>
+      </div>
+      <div class="wf-canvas" id="wfCanvas">
+        <div class="wf-pal">
+          <div class="wf-tools"><button class="tb on" id="wfHand" data-wftool="hand" aria-pressed="true" aria-label="Hand tool" title="Hand tool"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:1.7"><path d="M8 12V5.5a1.5 1.5 0 013 0V11M11 10.5V4.5a1.5 1.5 0 013 0V11M14 10.5V6a1.5 1.5 0 013 0v7.5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3L3.8 13.6a1.4 1.4 0 012.2-1.7L8 14"/></svg></button><button class="tb" id="wfLasso" data-wftool="lasso" aria-pressed="false" aria-label="Lasso tool" title="Lasso tool"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:1.7"><ellipse cx="12" cy="9" rx="8" ry="5" stroke-dasharray="3 2.5"/><path d="M8 13c-1.2 2 0 4 2.6 4.6"/><circle cx="11.6" cy="19" r="1.3"/></svg></button><button class="tb" id="wfTidy" data-wftidy="1" aria-label="Auto-arrange" title="Auto-arrange"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:1.7"><rect x="3" y="4" width="6" height="5"/><rect x="15" y="4" width="6" height="5"/><rect x="9" y="15" width="6" height="5"/><path d="M6 9v3h12V9M12 12v3"/></svg></button></div>
+          <label class="search" style="margin:8px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke:var(--muted)"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input type="text" id="wfSearch" placeholder="Search" aria-label="Search elements"></label>
+          <button class="wf-grp" data-grp="wfTpls" aria-expanded="true">&#9662; Templates</button>
+          <div id="wfTpls" class="wf-items"><button class="wf-el" data-wftpl="combined" ><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8;flex:none"><path d="M7 3l5 3v5l-5 3-5-3V6z"/><path d="M17 3l5 3v5l-5 3-5-3V6z" stroke-dasharray="3 2"/><path d="M12 15v3M8 21h8"/></svg><span class="wf-eltx"><b>Combined Composite</b><small>Combine 2 or more iModels into one</small></span></button><button class="wf-el" data-wftpl="filtered"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8;flex:none"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="wf-eltx"><b>Filtered Composite <i class="rtag b">LA 2</i></b><small>Filter one iModel by a saved view or a group</small></span></button><button class="wf-save-tpl" id="wfSaveTpl">+ Save selection as template</button></div>
+          <button class="wf-grp" data-grp="wfTasks" aria-expanded="false">&#9656; Ingest</button>
+          <div id="wfTasks" class="wf-items" hidden><button class="wf-el" data-wftask="select"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="8.5" r="1" fill="currentColor"/><path d="M12 11.5v5M9.8 14.5l2.2 2.2 2.2-2.2"/></svg><span class="wf-eltx"><b>iModel</b><small>Pick one iModel, a changeset and its models</small></span></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Reality model</b><small>Bring in a reality model</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Plan set</b><small>Bring in a plan set</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>External data</b><small>Files and other sources</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfValidate" aria-expanded="false">&#9656; Validate</button>
+          <div id="wfValidate" class="wf-items" hidden><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.6 2.6 4.4-5"/></svg><span class="wf-eltx"><b>GCS check</b><small>Coordinate system is defined and matches the project</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.6 2.6 4.4-5"/></svg><span class="wf-eltx"><b>Permission check</b><small>You can read the iModel</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.6 2.6 4.4-5"/></svg><span class="wf-eltx"><b>Duplicate file check</b><small>No file appears twice in the iModel</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.6 2.6 4.4-5"/></svg><span class="wf-eltx"><b>Clash check</b><small>Find clashes between models</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfShape" aria-expanded="false">&#9656; Shape</button>
+          <div id="wfShape" class="wf-items" hidden><button class="wf-el" data-wffn="combine"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8" stroke-dasharray="3.2 2.6"/></svg><span class="wf-eltx"><b>Merge</b><small>Merges iModels and creates an output iModel</small></span></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Filter</b><small>Keep only the models you need</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Clip</b><small>Limit to an area or level</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfAct" aria-expanded="false">&#9656; Act</button>
+          <div id="wfAct" class="wf-items" hidden><button class="wf-el" data-wffn="notify"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="wf-eltx"><b>Notify</b><small>Tell people when a run finishes or fails</small></span></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Reproject</b><small>Change the coordinate system</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Assign GCS</b><small>Set a coordinate system</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Manual review</b><small>Wait for a person to approve</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfGovern" aria-expanded="false">&#9656; Govern</button>
+          <div id="wfGovern" class="wf-items" hidden><button class="wf-el" data-wffn="govern"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span class="wf-eltx"><b>Access</b><small>Choose who can see the output iModel</small></span></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Approval</b><small>Require sign-off before release</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Retention</b><small>Keep or archive by rule</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfOut" aria-expanded="false">&#9656; Output</button>
+          <div id="wfOut" class="wf-items" hidden><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="8.5" r="1" fill="currentColor"/><path d="M12 11.5v5M9.8 14.5l2.2 2.2 2.2-2.2"/></svg><span class="wf-eltx"><b>iModel</b><small>Created with Merge</small></span><em class="soon-tag">With Merge</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>IFC export</b><small>Export to IFC</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>CSV</b><small>Export a table</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Report</b><small>Export a PDF report</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfUtil" aria-expanded="false">&#9656; Utilities</button>
+          <div id="wfUtil" class="wf-items" hidden><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Group</b><small>Group nodes together</small></span><em class="soon-tag">Soon</em></button><button class="wf-el soon" disabled aria-disabled="true" title="Coming soon"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke-width:2;flex:none"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg><span class="wf-eltx"><b>Note</b><small>Add a note to the canvas</small></span><em class="soon-tag">Soon</em></button></div>
+          <button class="wf-grp" data-grp="wfEvents" aria-expanded="false">&#9656; Events</button>
+          <div id="wfEvents" class="wf-items" hidden><button class="wf-el" data-wfel="start"><i class="c"></i>Start</button><button class="wf-el" data-wfel="end"><i class="c thick"></i>End</button></div>
+        </div>
+        <svg class="wf-edges" id="wfEdges" aria-hidden="true"><defs><marker id="wfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="wfArrowOpen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs><g id="wfEdgeG"></g><path id="wfTmp" d="" stroke-dasharray="5 4"/></svg>
+        <div class="wf-nodes" id="wfNodes"></div>
+        <aside class="wf-props" id="wfProps" hidden aria-label="Properties"></aside>
+        <div class="wf-pop" id="wfPop" hidden role="tooltip">
+          <div data-poptpl="combined"><b>Combined Composite</b>
+          <p>Combines 2 or more iModels into a single iModel. Each Select iModel node picks one iModel, a changeset and its models, and the builder merges them into one composite that you can view and manage as a My model.</p>
+          <div class="wf-pv-h">Made of</div>
+          <div class="wf-pv" aria-label="Template nodes">
+            <span class="pn evt"><i class="c"></i>Start</span><span class="ar">&rarr;</span>
+            <span class="pn gw">+</span><span class="ar">&rarr;</span>
+            <span class="col"><span class="pn tk">Select iModel</span><span class="pn tk">Select iModel</span></span><span class="ar">&rarr;</span>
+            <span class="pn gw">+</span><span class="ar">&rarr;</span>
+            <span class="pn tk">Merge iModels<small>function &middot; with output</small></span><span class="ar">&rarr;</span>
+            <span class="pn evt"><i class="c thick"></i>End</span><span class="ar">&#183;&#183;&#8594;</span><span class="pn dobj">Output iModel</span>
+          </div>
+          <div class="wf-pv-n">BPMN nodes: Start event, parallel gateways, 2 Select iModel tasks (add as many as you need), Merge iModels (service task) with its Output iModel (output node), End event</div></div>
+          <div data-poptpl="filtered"><b>Filtered Composite</b>
+          <p>Takes one iModel and keeps only what a saved view or a group selects. The result is a new My model that updates, creating a revision, when the source changes.</p>
+          <div class="wf-pv-h">Made of</div>
+          <div class="wf-pv" aria-label="Template nodes">
+            <span class="pn evt"><i class="c"></i>Start</span><span class="ar">&rarr;</span>
+            <span class="pn tk">Select iModel</span><span class="ar">&rarr;</span>
+            <span class="pn tk">Filter iModel<small>function &middot; with output</small></span><span class="ar">&rarr;</span>
+            <span class="pn evt"><i class="c thick"></i>End</span><span class="ar">&#183;&#183;&#8594;</span><span class="pn dobj">Output iModel</span>
+          </div>
+          <div class="wf-pv-n">BPMN nodes: Start event, 1 Select iModel task, Filter iModel (service task) with its Output iModel (output node), End event</div></div>
+          
+        </div>
+        <div class="wf-hint" id="wfHint"><b>Your canvas is empty</b>Start with a template from the left, or add a Start event, then build step by step.<br>Drag to place. Double-click to remove.</div>
+        <div class="wf-logo">BPMN.iO</div>
+      </div>
+    </section>
+    <section class="adminpage" id="adminpage" hidden aria-label="Administration settings">
+      <div id="admMain">
+        <nav class="adm-crumb" aria-label="Breadcrumb"><a data-admhome href="#" class="lnk">Home</a><span>&rsaquo;</span><span class="cur">Administration settings</span></nav>
+        <div class="adm-titlebar"><h2>Administration settings</h2><span class="search adm-search"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search..." aria-label="Search administration settings"></span></div>
+        <div class="adm-cols">
+          <div class="adm-col"><h3>Project information</h3><div class="adm-card adm-info"><div class="adm-img"></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><div class="adm-row"><i class="adm-dot"></i><span class="ph w40"></span><span class="ph w60"></span></div><button class="adm-btn">Edit</button></div></div>
+          <div class="adm-col"><h3>Team management</h3><div class="adm-cards"><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6z"/></svg><b>Manage your team</b><span class="ph w80"></span><span class="ph w60"></span><span class="ph w70"></span></div><button class="adm-btn">Manage</button></div><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6z"/></svg><b>Supply chain management</b><span class="ph w80"></span><span class="ph w60"></span></div><button class="adm-btn">Manage</button></div></div>
+            <h3>Project configuration</h3><div class="adm-cards"><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><path d="M4 5h2M4 12h2M4 19h2M9 5h11M9 12h11M9 19h11"/></svg><b>Document hierarchy</b><span class="ph w70"></span></div><button class="adm-btn">Manage</button></div><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><path d="M9 7H6v10h3M15 7h3v10h-3M12 4v16"/></svg><b>Naming conventions</b><span class="ph w70"></span></div><button class="adm-btn">Manage</button></div><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/><path d="M7 10v7h7"/></svg><b>Workflow management</b><span class="ph w70"></span></div><button class="adm-btn">Manage</button></div><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 10v5M12 7.5v.5"/></svg><b>Model configuration</b><span class="adm-desc">Create models based on attributes</span></div><button class="adm-btn" data-admmodel>Manage</button></div></div>
+            <h3>Capabilities settings</h3><div class="adm-cards"><div class="adm-card"><div class="adm-body"><svg width="26" height="26" viewBox="0 0 24 24" class="ico"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>PDF settings</b><span class="ph w80"></span><span class="ph w60"></span></div><button class="adm-btn">Manage</button></div></div></div>
+        </div>
+      </div>
+      <div id="admModel" hidden>
+        <nav class="adm-crumb" aria-label="Breadcrumb"><a data-admhome href="#" class="lnk">Home</a><span>&rsaquo;</span><a data-admback href="#" class="lnk">Administration settings</a><span>&rsaquo;</span><span class="cur">Model configuration</span></nav>
+        <div class="adm-titlebar"><h2>Model configuration</h2></div>
+        <div id="admBar"></div>
+        <div class="adm-panel" id="admPanel"></div>
+        <div class="adm-foot"><button class="btn" id="admSave" disabled>Save and publish</button><button class="btn ghost" data-admback>Back</button></div>
+      </div>
+    </section>
+    <section class="mypage" id="mypage" hidden aria-label="My models">
+      <div class="my-top">
+        <select class="statesel" id="stateSel2" aria-label="Container state"></select>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke:var(--muted)"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input type="text" placeholder="Search..." aria-label="Search my models"></label>
+        <span class="my-vm" role="group" aria-label="View mode">
+          <button class="tb" id="myTile" aria-pressed="false" aria-label="Tile view" title="Tile view"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" fill="#3a3a3a"/><rect x="13" y="4" width="7" height="7" fill="#3a3a3a"/><rect x="4" y="13" width="7" height="7" fill="#3a3a3a"/><rect x="13" y="13" width="7" height="7" fill="#3a3a3a"/></svg></button>
+          <button class="tb on" id="myList" aria-pressed="true" aria-label="List view" title="List view"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#3a3a3a" stroke-width="2.4" fill="none"/></svg></button>
+        </span>
+      </div>
+      <button class="btn" id="myCreate">Create model</button>
+      <div class="my-body">
+        <div class="my-table" id="myListView" role="table" aria-label="My models">
+          <div class="my-row my-hd" role="row"><span>Name</span><span>Description</span><span>Status</span><span>Created on</span><span>Saved Views</span><span>Created by</span><span></span></div>
+          <div id="myRows"></div>
+        </div>
+        <div class="my-tiles" id="myTileView" hidden></div>
+      </div>
+    </section>
+    <section class="vpage" id="vpage" hidden aria-label="Manage Versions">
+      <div class="vp-head">
+        <button class="vp-back" id="vpBack" aria-label="Back to models"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:2.2"><path d="M15 5l-7 7 7 7"/></svg><span>Models</span></button>
+        <div class="vp-crumb" id="vpCrumb"></div>
+      </div>
+      <div class="vp-title"><h2>Manage Versions</h2><span class="tl-tag" id="vpTag" style="margin:0"></span><span class="ai-tag" id="vpAi" style="margin-left:auto" title="Set once per project. When it is on, AI works here without any extra control">âœ¦ AI assist is on for this project</span></div>
+      <div class="vp-bar">
+        <div class="vp-tabs" role="tablist"><button role="tab" data-vtab="all" class="on" id="vtAll"></button><button role="tab" data-vtab="named" id="vtNamed"></button><button role="tab" data-vtab="sug" id="vtSug"></button><button role="tab" data-vtab="hid" id="vtHid"></button></div>
+      </div>
+      <div class="vp-filt" id="vpFilt" hidden><span class="vf-count" id="vfCount"></span><button class="link" id="vfClear">Clear all filters</button></div>
+      <div class="vp-scroll"><div class="vp-table" id="vpTable"></div></div>
+    </section>
+    <nav class="rail" aria-label="Main">
+      <button class="add" aria-label="Create">+</button>
+      <button aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+      <button aria-label="Inbox"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></svg></button>
+      <button class="on" id="railModels" aria-label="Models" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></button>
+      <button aria-label="Transmittals"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="14"/><path d="M3 5l9 8 9-8"/></svg></button>
+      <button aria-label="Reports"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><path d="M4 20h16M7 20v-8M12 20V6M17 20v-5"/></svg></button>
+      <button class="bottom" data-nav aria-label="Bentley Copilot" title="Bentley Copilot"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><path d="M4 4h16v12H10l-4 4v-4H4z"/><path d="M12 7l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></button>
+      <button id="railAdmin" aria-label="Administration" title="Administration"><svg width="22" height="22" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M4.9 4.9l2.5 2.5M16.6 16.6l2.5 2.5M4.9 19.1l2.5-2.5M16.6 7.4l2.5-2.5"/></svg></button>
+    </nav>
+
+    <div class="tabs" role="tablist">
+      <button class="panebtn" id="sideToggle" aria-pressed="true" aria-label="Hide model registry" title="Hide model registry"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16"/></svg></button>
+      <button role="tab" data-tab="Registry" disabled title="Not available in this prototype">Registry</button>
+      <button role="tab" data-tab="Models" class="on">Models</button>
+      <button role="tab" data-tab="Plan sets" disabled title="Not available in this prototype">Plan sets</button>
+      <button role="tab" data-tab="Reality models" disabled title="Not available in this prototype">Reality models</button>
+      <button role="tab" data-tab="Media" disabled title="Not available in this prototype">Media</button>
+      <button role="tab" data-tab="Components" disabled title="Not available in this prototype">Components</button>
+      <button role="tab" data-tab="External data" disabled title="Not available in this prototype">External data</button>
+    </div>
+
+    <section class="side">
+      <div class="controls">
+        <button class="link" id="myBack" hidden style="margin:0 0 6px">&larr; My models</button>
+        <select class="statesel" id="stateSel" aria-label="Container state"><optgroup label="System managed iModels"><option>WIP</option><option selected>Shared</option><option>Accepted</option></optgroup><optgroup label="User managed iModels"><option>My models</option></optgroup></select>
+        <button class="btn" id="transmittal">Create transmittal</button>
+        <div class="toolbar">
+          <button class="tb" id="filter" aria-label="Filter"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="fbadge" id="fbadge" hidden></span></button>
+          <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke:var(--muted)"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input type="text" placeholder="Search..." aria-label="Search"></label>
+          <button class="tb" id="info" aria-label="Details" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#3a3a3a" stroke-width="1.8"/><text x="12" y="17" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" font-family="Georgia,serif" fill="#3a3a3a">i</text></svg></button>
+          <button class="tb" id="tlBtn" aria-label="Timeline" aria-pressed="false" disabled title="Select a model or iModel to see its timeline"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="M5 4v16"/><rect x="8" y="6" width="11" height="4" fill="#3a3a3a"/><rect x="8" y="13" width="7" height="4" fill="#3a3a3a"/></svg></button>
+          <button class="tb" id="more" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="#3a3a3a"/><circle cx="12" cy="12" r="1.8" fill="#3a3a3a"/><circle cx="19" cy="12" r="1.8" fill="#3a3a3a"/></svg></button>
+        </div>
+        <div class="fpanel" id="fpanel" hidden>
+          <div class="fgrp first"><div class="fgh fgrow"><span>Metadata <span class="fnote">can be saved as a Hierarchy View</span></span><button class="btn sm" id="vsaveBtn">Save Hierarchy View</button></div>
+            <div class="saverow" id="vsaveBox" hidden><input type="text" id="vname" placeholder="Hierarchy View name" aria-label="Hierarchy View name"> <button class="btn sm" id="vsaveOk">Save</button> <button class="link" id="vsaveX" aria-label="Cancel">Cancel</button></div>
+            <label class="vsavevis" id="vsaveVisBox" hidden><input type="checkbox" id="vsaveVis"> Include current viewer visibility <i class="rtag b">LA 2</i></label>
+            <div><div class="fh">Originator</div><div class="chips" data-f="orig"></div></div>
+            <div><div class="fh">Discipline</div><div class="chips" data-f="disc"></div></div>
+            <div><div class="fh">Stage</div><div class="chips" data-f="stage"></div></div>
+            <div><div class="fh">Section</div><div class="chips" data-f="sect"></div></div>
+            
+          <div class="fgrp"><div class="fgh">Live filters <span class="fnote">change over time, never saved in a Hierarchy View</span></div>
+            <div><div class="fh">Suitability code</div><div class="chips" data-f="suit"></div></div>
+            <div><div class="fh">Sync status</div><div class="chips" data-f="sync"></div></div>
+          </div>
+        </div>
+        <div class="vhint" id="vhint" hidden><span id="vhintTxt"></span> <button class="link" id="vhintGo">Show</button></div>
+        <div class="fsum" id="fsum" hidden>
+          <span id="fcount"></span><span class="sp"></span>
+          <button class="link" id="fview">Show in viewer</button>
+          <button class="link" id="fclear">Clear all</button>
+        </div>
+      </div>
+      <div class="vtools" id="vtools" role="toolbar" aria-label="Visibility in the viewer">
+        <button class="tb" data-vt="all" title="Show all" aria-label="Show all"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="tb" data-vt="none" title="Hide all" aria-label="Hide all"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/></svg></button>
+        <button class="tb" data-vt="invert" title="Invert view" aria-label="Invert view"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><path d="M12 5.5v13" /><path d="M12 9a3 3 0 010 6z" fill="currentColor"/></svg></button>
+        <span class="vsep"></span>
+        <button class="tb" data-vt="sel" id="vtSel" title="Selected models on or off" aria-label="Selection on or off" disabled><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:1.8"><path d="M5 5l5 14 2.2-5.8L18 11z"/><path d="M17 3v3M15.5 4.5h3" /></svg></button>
+      </div>
+      <div class="rootmenu" id="rootMenu" hidden></div>
+      <div class="rootrow" id="rootrow">
+        <span class="vedit" id="vedit" hidden></span>
+      </div>
+      <div class="tree" id="tree"></div>
+
+    </section>
+    <aside class="details" id="details" hidden aria-label="Details panel">
+        <div class="d-head"><b id="dTitle">0 selected</b><button class="x" id="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+        <div class="d-tabs" role="tablist">
+          <button role="tab" class="on" data-dtab="Details">Details</button>
+          <button role="tab" data-dtab="Activity">Activity<span class="cnt" id="actCnt" hidden></span></button>
+          <button role="tab" data-dtab="Issues">Issues<span class="cnt" id="issCnt" hidden></span></button>
+          <button role="tab" data-dtab="Related">Related</button>
+          <button class="more" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="#3a3a3a"/><circle cx="12" cy="12" r="1.8" fill="#3a3a3a"/><circle cx="19" cy="12" r="1.8" fill="#3a3a3a"/></svg></button>
+        </div>
+        <div class="ibar" id="issBar" hidden>
+          <label class="sw"><span>Show closed issues</span><input type="checkbox" id="issClosed" role="switch"><i></i></label>
+          <div class="isrch"><button class="tb pinbtn" id="issPin" aria-pressed="false" aria-label="Show open issues in the viewer" title="Show open issues in the viewer"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M12 21s6-5.6 6-11a6 6 0 0 0-12 0c0 5.4 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke:var(--muted)"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input type="text" id="issQ" placeholder="Search by name, number" aria-label="Search issues"></label>
+            <button class="tb" id="issFilter" aria-label="Filter issues" title="Filter by status, type, assignee"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></button>
+            <button class="tb" id="issDate" aria-label="Filter by date" title="Filter by created date"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button></div>
+        </div>
+        <div class="d-body" id="dbody"></div>
+    </aside>
+
+    <section class="viewer" aria-label="3D viewer">
+      <div class="xbox"></div>
+      <div class="ipins" id="ipins"></div>
+      <div class="label"><b>3D viewer</b><span id="vcount"></span></div>
+      <div class="vbanner" id="vBanner" hidden role="status"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="stroke:var(--btn-fg)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><button class="link" id="vBackVp" hidden>&larr; Manage Versions</button><span>Viewing models as of <b id="vDate"></b> &middot; not live</span><button class="link" id="vLive">Back to live</button></div>
+    </section>
+
+  <button class="tl-show" id="tlShow" hidden aria-label="Show timeline"><svg width="14" height="14" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><path d="M5 15l7-7 7 7"/></svg> Timeline</button>
+  <aside class="timeline" id="timeline" hidden aria-label="Timeline">
+    <div class="tl-resize" id="tlResize" role="separator" aria-orientation="horizontal" aria-label="Resize timeline" title="Drag to resize. Double-click to reset"></div>
+    <div class="tl-head">
+      <button class="dd" data-todo style="width:220px"><span>Apr, 2025, Dec 2027</span><i></i></button>
+            <span class="sp"></span>
+      <label class="dd"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><select id="tlScale" aria-label="Timeline scale"><option>Years</option><option>Months</option></select></label>
+      <button class="x" data-todo id="tlPop" aria-label="Pop out timeline" title="Pop out as a separate widget"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+      <button class="x" id="tlHide" aria-label="Hide timeline" title="Hide timeline (keeps your view)"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><path d="M5 9l7 7 7-7"/></svg></button>
+      <button class="x" id="tlClose" aria-label="Turn off timeline" title="Turn off timeline"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="tl-scroll"><div class="tl-inner" id="tlInner"></div></div>
+    <div class="tl-foot"><span class="tl-legend"><button type="button" class="lg-btn" aria-describedby="tlLgPop" aria-label="Legend"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Legend</button><span class="lg-pop" id="tlLgPop" role="tooltip"><span class="lg"><i class="ev own"></i>Changeset created (own iModels)</span><span class="lg"><i class="ev own nv"></i>Named version (own iModels)</span><span class="lg"><i class="ev rcv"></i>Shared with us (received iModels)</span><span class="lg"><i class="ev-cl">3</i>Several changesets close together</span><span class="lg"><i class="ev-cl nv">3</i>Several, including a named version</span></span></span><span class="tl-hidnote" id="tlHidNote" hidden></span><label class="tl-toggle"><input type="checkbox" id="tlNamed"> Show named versions only</label></div>
+  </aside>
+  </div>

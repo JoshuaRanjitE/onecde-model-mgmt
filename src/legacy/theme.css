@@ -1,0 +1,52 @@
+/* Maps the wireframe's grayscale variables onto StrataKit tokens and restyles its controls. */
+body {
+  --bg: var(--stratakit-color-bg-page-base);
+  --panel: var(--stratakit-color-bg-elevation-base);
+  --block: var(--stratakit-color-bg-glow-on-surface-neutral-hover, var(--stratakit-color-bg-neutral-base));
+  --bar: var(--stratakit-color-border-neutral-muted);
+  --line: var(--stratakit-color-border-neutral-base);
+  --soft-line: var(--stratakit-color-border-neutral-muted);
+  --fg: var(--stratakit-color-text-neutral-primary);
+  --muted: var(--stratakit-color-text-neutral-secondary);
+  --btn: var(--stratakit-color-bg-accent-base);
+  --btn-fg: var(--stratakit-color-static-white, #fff);
+  --sel: var(--stratakit-color-bg-accent-muted);
+  --alert: var(--stratakit-color-text-critical-base);
+  --font: var(--stratakit-font-family-sans);
+  font-family: var(--stratakit-font-family-sans);
+  font-size: var(--stratakit-font-size-body-sm);
+  background: var(--stratakit-color-bg-page-base);
+  color: var(--stratakit-color-text-neutral-primary);
+}
+#root, #root > * { height: 100%; }
+.ico { stroke: var(--stratakit-color-icon-neutral-primary); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--stratakit-color-border-accent-strong, var(--stratakit-color-border-accent-base)); outline-offset: 1px;
+}
+
+.btn { background: var(--stratakit-color-bg-accent-base); color: var(--stratakit-color-static-white, #fff); border-radius: var(--stratakit-radius-sm); font-weight: 600; }
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--stratakit-color-text-neutral-primary); border: 1px solid var(--stratakit-color-border-neutral-base); }
+.tb { border-radius: var(--stratakit-radius-sm); border-color: var(--stratakit-color-border-neutral-muted); background: transparent; }
+.tb:hover:not(:disabled) { background: var(--stratakit-color-bg-glow-on-surface-neutral-hover); }
+.tb.on { background: var(--stratakit-color-bg-accent-muted); border-color: var(--stratakit-color-border-accent-muted); }
+.search, .statesel, .dd, input[type=text], textarea, select {
+  border-color: var(--stratakit-color-border-neutral-base); border-radius: var(--stratakit-radius-sm);
+  background: var(--stratakit-color-bg-control-textbox, var(--bg));
+}
+.chip { border-color: var(--stratakit-color-border-neutral-muted); }
+.chip.on { background: var(--stratakit-color-bg-accent-base); border-color: var(--stratakit-color-bg-accent-base); color: var(--stratakit-color-static-white, #fff); }
+.link { color: var(--stratakit-color-text-accent-base); }
+.top, .rail, .tabs, .details, .timeline { border-color: var(--stratakit-color-border-neutral-muted); }
+.top { background: var(--stratakit-color-bg-elevation-base); }
+.rail { background: var(--stratakit-color-bg-elevation-base); }
+.rail button.on { background: var(--stratakit-color-bg-accent-muted); border-left-color: var(--stratakit-color-bg-accent-base); }
+.rail .add { border-radius: var(--stratakit-radius-sm); }
+.tabs button.on, .d-tabs button.on { border-bottom-color: var(--stratakit-color-bg-accent-base); }
+.dlg { border-radius: var(--stratakit-radius-md); border-color: var(--stratakit-color-border-neutral-muted); box-shadow: var(--stratakit-shadow-surface-lg); }
+.xbox { border-color: var(--stratakit-color-border-neutral-muted); }
+.relctl { display: flex; align-items: center; gap: 6px; }
+.relctl .rl.a { background: var(--stratakit-color-bg-accent-base); color: var(--stratakit-color-static-white, #fff); }
+.relctl .rl.b { border-color: var(--stratakit-color-border-accent-base); }
+.logo strong { font-weight: 700; letter-spacing: -.01em; }
+.avatar-host { display: inline-flex; flex: none; }
